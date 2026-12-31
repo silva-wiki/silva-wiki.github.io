@@ -8,8 +8,13 @@ export default function Sidebar({ folders, current }: Props) {
 	return (
 		<nav className={styles.sidebar} aria-label="Notes">
 			{folders.map((folder) => (
-				<section key={folder.name}>
-					<h2>{folder.name}</h2>
+				<details key={folder.name} open>
+					<summary>
+						<svg viewBox="0 0 16 16" aria-hidden="true">
+							<path d="m6 4 4 4-4 4" />
+						</svg>
+						{folder.name}
+					</summary>
 					<ul>
 						{folder.notes.map((note) => (
 							<li key={note}>
@@ -19,7 +24,7 @@ export default function Sidebar({ folders, current }: Props) {
 							</li>
 						))}
 					</ul>
-				</section>
+				</details>
 			))}
 		</nav>
 	);
