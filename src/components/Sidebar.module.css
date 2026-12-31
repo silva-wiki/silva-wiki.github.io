@@ -1,0 +1,47 @@
+.sidebar {
+	position: sticky;
+	top: var(--header-height);
+	align-self: start;
+	max-height: calc(100vh - var(--header-height));
+	padding: 2.5rem 0;
+	overflow-y: auto;
+	font-size: 0.9rem;
+	line-height: 1.4;
+}
+
+.sidebar h2 {
+	margin: 0 0 0.5rem;
+	font-size: 0.9rem;
+}
+
+.sidebar ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sidebar a {
+	display: block;
+	padding: 0.3rem 0;
+	color: var(--text-muted);
+	text-decoration: none;
+}
+
+.sidebar section + section {
+	margin-top: 1.5rem;
+}
+
+.sidebar a:hover,
+.sidebar a[aria-current] {
+	color: var(--accent);
+}
+
+.sidebar a[aria-current] {
+	font-weight: 600;
+}
+
+@media (max-width: 48rem) {
+	.sidebar {
+		display: none;
+	}
+}
