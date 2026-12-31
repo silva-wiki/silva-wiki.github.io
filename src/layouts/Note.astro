@@ -1,0 +1,47 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/outfit';
+import '../styles/index.css';
+import '../styles/layout.css';
+import '../styles/note.css';
+import Header from '../components/Header';
+import Sidebar from '../components/Sidebar';
+import TableOfContents from '../components/TableOfContents';
+import type { MarkdownLayoutProps } from 'astro';
+
+type Props = MarkdownLayoutProps<{ title: string }>;
+
+const { frontmatter, headings } = Astro.props;
+
+const folders = [
+	{ name: 'Operating Systems', notes: ['Round Robin Scheduling', 'Virtual Memory', 'Deadlocks'] },
+	{ name: 'Blockchain', notes: ['Merkle Trees', 'Proof of Work'] },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{frontmatter.title} · Silva</title>
+	</head>
+	<body>
+		<Header />
+
+		<div class="page">
+			<Sidebar folders={folders} current={frontmatter.title} />
+
+			<main>
+				<article class="note">
+					<h1>{frontmatter.title}</h1>
+					<slot />
+				</article>
+			</main>
+
+			<TableOfContents headings={headings} />
+		</div>
+	</body>
+</html>

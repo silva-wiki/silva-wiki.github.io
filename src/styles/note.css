@@ -1,0 +1,75 @@
+.note {
+	max-width: var(--content-width);
+	margin: 0 auto;
+}
+
+.note h1,
+.note h2,
+.note h3 {
+	font-family: var(--font-heading);
+	line-height: 1.25;
+	text-wrap: balance;
+}
+
+.note h1 {
+	margin: 0 0 1.5rem;
+	font-size: 2.25rem;
+}
+
+.note h2 {
+	margin: 2.5rem 0 0.75rem;
+	font-size: 1.5rem;
+}
+
+.note h3 {
+	margin: 2rem 0 0.5rem;
+	font-size: 1.2rem;
+}
+
+.note blockquote {
+	margin: 1.5rem 0;
+	padding-left: 1rem;
+	border-left: 3px solid var(--border);
+	color: var(--text-muted);
+}
+
+.note code {
+	font-family: var(--font-mono);
+	font-size: 0.875em;
+}
+
+.note :not(pre) > code {
+	padding: 0.15em 0.35em;
+	background: var(--bg-soft);
+	border-radius: 4px;
+}
+
+.note pre {
+	padding: 1rem;
+	border-radius: 6px;
+	line-height: 1.55;
+	overflow-x: auto;
+}
+
+.note table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.note th,
+.note td {
+	padding: 0.5rem 0.75rem;
+	border-bottom: 1px solid var(--border);
+	text-align: left;
+}
+
+.note img {
+	max-width: 100%;
+	height: auto;
+}
+
+.note hr {
+	margin: 2.5rem 0;
+	border: 0;
+	border-top: 1px solid var(--border);
+}
