@@ -27,7 +27,11 @@
 	height: 1.75rem;
 }
 
-.sidebar details + details {
+.contents {
+	padding-left: 1.15rem;
+}
+
+.sidebar nav > details + details {
 	margin-top: 0.75rem;
 }
 
@@ -69,21 +73,21 @@
 	list-style: none;
 }
 
-.notes a {
+.sidebar li a {
 	display: block;
-	padding: 0.3rem 0.5rem 0.3rem 1.65rem;
+	padding: 0.3rem 0.5rem;
 	border-radius: 6px;
 	color: var(--text-muted);
 	text-decoration: none;
 }
 
 .sidebar summary:hover,
-.notes a:hover {
+.sidebar li a:hover {
 	background: var(--bg-hover);
 	color: var(--text);
 }
 
-.notes a[aria-current] {
+.sidebar li a[aria-current] {
 	background: var(--bg-hover);
 	color: var(--accent);
 	font-weight: 500;
