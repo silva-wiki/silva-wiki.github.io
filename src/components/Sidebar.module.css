@@ -1,13 +1,30 @@
 .sidebar {
 	position: sticky;
-	top: var(--header-height);
+	top: 0;
 	align-self: start;
-	height: calc(100vh - var(--header-height));
-	padding: 1.5rem 1.25rem;
-	border-right: 1px solid var(--border);
+	height: 100vh;
+	padding: 1.75rem 1.25rem;
 	overflow-y: auto;
+	background: var(--bg-soft);
 	font-size: 0.9rem;
 	line-height: 1.4;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin-bottom: 1.35rem;
+	padding-left: 0.25rem;
+	color: var(--text);
+	font-family: var(--font-heading);
+	font-size: 1.125rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.brand img {
+	height: 1.75rem;
 }
 
 .sidebar details + details {
@@ -20,7 +37,7 @@
 	gap: 0.4rem;
 	padding: 0.35rem 0.5rem 0.35rem 0.25rem;
 	border-radius: 6px;
-	font-weight: 600;
+	font-weight: 500;
 	list-style: none;
 	cursor: pointer;
 	user-select: none;
@@ -47,33 +64,35 @@
 }
 
 .sidebar ul {
-	margin: 0.2rem 0 0 0.75rem;
+	margin: 0;
 	padding: 0;
-	border-left: 1px solid var(--border);
 	list-style: none;
 }
 
-.sidebar a {
+.notes a {
 	display: block;
-	margin-left: -1px;
-	padding: 0.3rem 0.5rem 0.3rem 0.85rem;
-	border-left: 1px solid transparent;
-	border-radius: 0 6px 6px 0;
+	padding: 0.3rem 0.5rem 0.3rem 1.65rem;
+	border-radius: 6px;
 	color: var(--text-muted);
 	text-decoration: none;
 }
 
 .sidebar summary:hover,
-.sidebar a:hover {
-	background: var(--bg-soft);
+.notes a:hover {
+	background: var(--bg-hover);
 	color: var(--text);
 }
 
-.sidebar a[aria-current] {
-	border-left-color: var(--accent);
-	background: var(--bg-soft);
+.notes a[aria-current] {
+	background: var(--bg-hover);
 	color: var(--accent);
 	font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark) {
+	.brand img {
+		filter: invert(1);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -84,6 +103,16 @@
 
 @media (max-width: 48rem) {
 	.sidebar {
+		position: static;
+		height: auto;
+		padding: 0.75rem 1.25rem;
+	}
+
+	.brand {
+		margin: 0;
+	}
+
+	.sidebar nav {
 		display: none;
 	}
 }

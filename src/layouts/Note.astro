@@ -4,7 +4,6 @@ import '@fontsource-variable/outfit';
 import '../styles/index.css';
 import '../styles/layout.css';
 import '../styles/note.css';
-import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
 import TableOfContents from '../components/TableOfContents';
 import type { MarkdownLayoutProps } from 'astro';
@@ -29,8 +28,6 @@ const folders = [
 		<title>{frontmatter.title} · Silva</title>
 	</head>
 	<body>
-		<Header />
-
 		<div class="page">
 			<Sidebar folders={folders} current={frontmatter.title} />
 
@@ -41,7 +38,7 @@ const folders = [
 				</article>
 			</main>
 
-			<TableOfContents headings={headings} />
+			<TableOfContents headings={headings} client:load />
 		</div>
 	</body>
 </html>

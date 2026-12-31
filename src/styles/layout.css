@@ -1,17 +1,17 @@
 .page {
 	display: grid;
 	grid-template-columns:
-		var(--sidebar-width) minmax(2rem, 1fr) minmax(0, var(--content-width)) 16rem
+		var(--sidebar-width) minmax(3rem, 1fr) minmax(0, var(--content-width)) 16rem
 		minmax(1.5rem, 1fr);
 }
 
 main {
 	grid-column: 3;
 	min-width: 0;
-	padding: 2.5rem 0 6rem;
+	padding: 4.25rem 0 6rem;
 }
 
-@media (max-width: 72rem) {
+@media (max-width: 80rem) {
 	.page {
 		grid-template-columns:
 			var(--sidebar-width) minmax(2rem, 1fr) minmax(0, var(--content-width))
@@ -22,6 +22,9 @@ main {
 @media (max-width: 48rem) {
 	.page {
 		display: block;
-		padding: 0 1.5rem;
+	}
+
+	main {
+		padding: 2rem 1.5rem 4rem;
 	}
 }

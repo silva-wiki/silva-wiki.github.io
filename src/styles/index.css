@@ -3,6 +3,7 @@
 
 	--bg: light-dark(#ffffff, #151716);
 	--bg-soft: light-dark(#f4f6f4, #1e2120);
+	--bg-hover: light-dark(#e7ebe7, #282c2a);
 	--text: light-dark(#1c211e, #e3e7e4);
 	--text-muted: light-dark(#5c665f, #9aa59e);
 	--border: light-dark(#dde3de, #2e3431);
@@ -12,9 +13,8 @@
 	--font-heading: 'Outfit Variable', system-ui, sans-serif;
 	--font-mono: ui-monospace, monospace;
 
-	--header-height: 3.5rem;
 	--sidebar-width: 17rem;
-	--content-width: 44rem;
+	--content-width: 46rem;
 }
 
 * {
@@ -22,7 +22,7 @@
 }
 
 html {
-	scroll-padding-top: calc(var(--header-height) + 1rem);
+	scroll-padding-top: 2rem;
 }
 
 body {
