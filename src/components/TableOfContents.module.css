@@ -1,0 +1,42 @@
+.toc {
+	position: sticky;
+	top: var(--header-height);
+	align-self: start;
+	max-height: calc(100vh - var(--header-height));
+	padding: 2.5rem 0;
+	overflow-y: auto;
+	font-size: 0.9rem;
+	line-height: 1.4;
+}
+
+.toc h2 {
+	margin: 0 0 0.5rem;
+	font-size: 0.9rem;
+}
+
+.toc ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.toc a {
+	display: block;
+	padding: 0.3rem 0;
+	color: var(--text-muted);
+	text-decoration: none;
+}
+
+.toc a:hover {
+	color: var(--accent);
+}
+
+.nested {
+	padding-left: 1rem;
+}
+
+@media (max-width: 72rem) {
+	.toc {
+		display: none;
+	}
+}
