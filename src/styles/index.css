@@ -1,0 +1,36 @@
+:root {
+	color-scheme: light dark;
+
+	--bg: light-dark(#ffffff, #151716);
+	--bg-soft: light-dark(#f4f6f4, #1e2120);
+	--text: light-dark(#1c211e, #e3e7e4);
+	--text-muted: light-dark(#5c665f, #9aa59e);
+	--border: light-dark(#dde3de, #2e3431);
+	--accent: light-dark(#23704a, #74c69d);
+
+	--font-body: 'Inter Variable', system-ui, sans-serif;
+	--font-heading: 'Outfit Variable', system-ui, sans-serif;
+	--font-mono: ui-monospace, monospace;
+
+	--header-height: 3.5rem;
+	--content-width: 44rem;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font: 1rem/1.7 var(--font-body);
+}
+
+a {
+	color: var(--accent);
+}
