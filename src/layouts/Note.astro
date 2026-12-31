@@ -6,16 +6,13 @@ import '../styles/layout.css';
 import '../styles/note.css';
 import Sidebar from '../components/Sidebar';
 import TableOfContents from '../components/TableOfContents';
-import type { MarkdownLayoutProps } from 'astro';
+import { getTree } from '../lib/notes';
+import type { MarkdownHeading } from 'astro';
 
-type Props = MarkdownLayoutProps<{ title: string }>;
+type Props = { title: string; current?: string; headings?: MarkdownHeading[] };
 
-const { frontmatter, headings } = Astro.props;
-
-const folders = [
-	{ name: 'Operating Systems', notes: ['Round Robin Scheduling', 'Virtual Memory', 'Deadlocks'] },
-	{ name: 'Blockchain', notes: ['Merkle Trees', 'Proof of Work'] },
-];
+const { title, current, headings = [] } = Astro.props;
+const tree = await getTree();
 ---
 
 <!doctype html>
@@ -25,20 +22,20 @@ const folders = [
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{frontmatter.title} · Silva</title>
+		<title>{title === 'Silva' ? title : `${title} · Silva`}</title>
 	</head>
 	<body>
 		<div class="page">
-			<Sidebar folders={folders} current={frontmatter.title} />
+			<Sidebar tree={tree} current={current} />
 
 			<main>
 				<article class="note">
-					<h1>{frontmatter.title}</h1>
+					<h1>{title}</h1>
 					<slot />
 				</article>
 			</main>
 
-			<TableOfContents headings={headings} client:load />
+			{headings.length > 0 && <TableOfContents headings={headings} client:load />}
 		</div>
 	</body>
 </html>

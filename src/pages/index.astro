@@ -1,0 +1,13 @@
+---
+import Note from '../layouts/Note.astro';
+import { getNotes } from '../lib/notes';
+
+const notes = await getNotes();
+---
+
+<Note title="Silva">
+	<p>A shared wiki for computer engineering.</p>
+	<ul>
+		{notes.map((note) => <li><a href={`/${note.id}`}>{note.title}</a></li>)}
+	</ul>
+</Note>

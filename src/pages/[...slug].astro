@@ -1,0 +1,17 @@
+---
+import { render } from 'astro:content';
+import Note from '../layouts/Note.astro';
+import { getNotes } from '../lib/notes';
+
+export async function getStaticPaths() {
+	const notes = await getNotes();
+	return notes.map((note) => ({ params: { slug: note.id }, props: note }));
+}
+
+const { id, title, entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<Note title={title} current={id} headings={headings}>
+	<Content />
+</Note>
